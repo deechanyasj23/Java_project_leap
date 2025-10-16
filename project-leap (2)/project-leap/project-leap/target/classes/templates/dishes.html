@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Welcome</title>
+</head>
+
+<body>
+
+<form th:action="@{/dish/add}" method="get">
+    <button type="submit">➕ Add New Dish</button>
+</form>
+
+<table border="1">
+    <tr>
+        <th>Name</th>
+        <th>Price</th>
+        <th>Is Available</th>
+    </tr>
+    <!--    content-->
+    <tr th:each="dish : ${dishes}">
+        <td th:text="${dish.name}">Dish Name</td>
+        <td th:text="${dish.price}">Dish Price</td>
+        <td th:text="${dish.available}">Dish Available?</td>
+    </tr>
+</table>
+
+</body>
+
+
+
+
+
+</html>

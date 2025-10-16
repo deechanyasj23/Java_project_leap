@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Add Dish</title>
+</head>
+<body>
+
+<h2>Add a New Dish</h2>
+
+<form th:action="@{/dish}" method="post" th:object="${dish}">
+    <label>Name:</label>
+    <input type="text" th:field="*{name}" required><br><br>
+
+    <label>Price:</label>
+    <input type="number" th:field="*{price}" step="0.01" required><br><br>
+
+    <label>Available:</label>
+    <input type="checkbox" th:field="*{available}"><br><br>
+
+    <button type="submit">Save Dish</button>
+</form>
+
+<br>
+<form th:action="@{/dishesTemplate}" method="get">
+    <button type="submit">⬅ Back to List</button>
+</form>
+
+</body>
+</html>
